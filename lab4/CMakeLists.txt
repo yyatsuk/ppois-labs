@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(lab4_task1 LANGUAGES CXX)
+project(lab4 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -35,9 +35,10 @@ if(NOT Catch2_FOUND)
     list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
 endif()
 
-add_executable(lab4_tests tests/test1.cpp)
+add_executable(lab4_tests tests/test1.cpp tests/test2.cpp)
 target_link_libraries(lab4_tests PRIVATE lab4_core Catch2::Catch2WithMain)
 
+# Каждый TEST_CASE регистрируется в CTest как отдельный тест.
 enable_testing()
 include(Catch)
 catch_discover_tests(lab4_tests)
