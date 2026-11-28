@@ -3,8 +3,9 @@
 #include <algorithm>
 #include <functional>
 #include <iterator>
-#include <utility>
 
+/// Разбиение Хоара по среднему элементу. Возвращает итератор j такой, что
+/// все элементы [first, j] не больше опорного, а элементы (j, last) не меньше.
 template <typename It, class Compare>
 It hoare_partition(It first, It last, Compare& comp) {
     const auto pivot = *(first + (last - first - 1) / 2);
@@ -26,6 +27,8 @@ It hoare_partition(It first, It last, Compare& comp) {
     }
 }
 
+/// Сортирует диапазон [first, last) быстрой сортировкой.
+/// Рекурсия идёт по меньшей части, большая обрабатывается циклом (глубина O(log n)).
 template <typename It, class Compare = std::less<>>
 void quick_sort(It first, It last, Compare comp = Compare()) {
     while (last - first > 1) {
@@ -40,6 +43,7 @@ void quick_sort(It first, It last, Compare comp = Compare()) {
     }
 }
 
+/// Сортирует целиком массив, std::vector или любой иной контейнер с итераторами произвольного доступа.
 template <typename Range, class Compare = std::less<>>
 void quick_sort(Range& range, Compare comp = Compare()) {
     quick_sort(std::begin(range), std::end(range), comp);

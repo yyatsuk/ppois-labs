@@ -1,11 +1,14 @@
 #pragma once
 
+/// Последовательность компараторов зависит только от размера входа, а не от данных,
+/// поэтому алгоритм является сортирующей сетью для любого n (не только степеней двойки).
+
 #include <algorithm>
 #include <cstddef>
 #include <functional>
 #include <iterator>
-#include <utility>
 
+/// Компаратор сети: ставит элементы a, b в порядке comp.
 template <typename It, class Compare>
 void compare_exchange(It a, It b, Compare& comp) {
     if (comp(*b, *a)) {
@@ -13,6 +16,7 @@ void compare_exchange(It a, It b, Compare& comp) {
     }
 }
 
+/// Один слой сети: сравнивает позиции i и i + d для всех i с условием (i & p) == r.
 template <typename It, class Compare>
 void network_layer(It first, std::size_t n, std::size_t p, std::size_t r, std::size_t d,
                    Compare& comp) {
@@ -24,6 +28,7 @@ void network_layer(It first, std::size_t n, std::size_t p, std::size_t r, std::s
     }
 }
 
+/// Все слои, относящиеся к одному значению p (шаги M2–M4 алгоритма Кнута).
 template <typename It, class Compare>
 void network_pass(It first, std::size_t n, std::size_t p, std::size_t top, Compare& comp) {
     std::size_t q = top;
@@ -40,6 +45,7 @@ void network_pass(It first, std::size_t n, std::size_t p, std::size_t top, Compa
     }
 }
 
+/// Сортирует диапазон [first, last) сортирующей сетью Бэтчера.
 template <typename It, class Compare = std::less<>>
 void sorting_network_sort(It first, It last, Compare comp = Compare()) {
     const auto n = static_cast<std::size_t>(last - first);
@@ -56,6 +62,7 @@ void sorting_network_sort(It first, It last, Compare comp = Compare()) {
     }
 }
 
+/// Сортирует целиком массив, std::vector или любой иной контейнер с итераторами произвольного доступа.
 template <typename Range, class Compare = std::less<>>
 void sorting_network_sort(Range& range, Compare comp = Compare()) {
     sorting_network_sort(std::begin(range), std::end(range), comp);
